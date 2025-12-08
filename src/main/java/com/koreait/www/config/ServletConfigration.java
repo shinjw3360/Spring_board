@@ -9,9 +9,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.view.JstlView;
 
-@ComponentScan(basePackages = {
-		"com.koreait.www.controller",
-		"com.koreait.www.service"})
+@ComponentScan(basePackages = 
+	{"com.koreait.www.controller","com.koreait.www.service",
+	 "com.koreait.www.handler"})
 @EnableWebMvc
 @Configuration
 public class ServletConfigration implements WebMvcConfigurer {
@@ -26,7 +26,7 @@ public class ServletConfigration implements WebMvcConfigurer {
 	@Override
 	public void configureViewResolvers(ViewResolverRegistry registry) {
 		// TODO Auto-generated method stub
-		InternalResourceViewResolver viewResolver =
+		InternalResourceViewResolver viewResolver = 
 				new InternalResourceViewResolver();
 		viewResolver.setPrefix("/WEB-INF/views/");
 		viewResolver.setSuffix(".jsp");

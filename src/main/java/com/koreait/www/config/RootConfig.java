@@ -1,7 +1,5 @@
 package com.koreait.www.config;
 
-import java.io.IOException;
-
 import javax.sql.DataSource;
 
 import org.apache.ibatis.session.SqlSessionFactory;
@@ -29,7 +27,6 @@ public class RootConfig {
 	@Autowired
 	ApplicationContext applicationContext;
 	
-	
 	// @Value properties 파일의 값을 주입
 	@Value("${db.driverClassName}")
 	private String driverClassName;
@@ -54,54 +51,57 @@ public class RootConfig {
 		// jdbcDriver, url, username, password
 		HikariConfig hikariConfig = new HikariConfig();
 		
-		//꼭 필요한 필수사항
+		// 필수 사항
 		hikariConfig.setDriverClassName(driverClassName);
 		hikariConfig.setJdbcUrl(url);
 		hikariConfig.setUsername(username);
 		hikariConfig.setPassword(password);
 		
-		//여기서부터는 hikari추가 설정
-		
+		// -- 여기서부터는 hikari 추가설정
+		// 최대 커넥션 개수
 		hikariConfig.setMaximumPoolSize(5);
-		
-		//최소 유효 커넥션 개수 (max 같은 갯수로 설정)
+		// 최소 유휴 커넥션 개수(max 같은 갯수로 설정)
 		hikariConfig.setMinimumIdle(5);
 		hikariConfig.setConnectionTestQuery("SELECT now()");
 		hikariConfig.setPoolName("springHikariCP");
 		
-		//여기서 부터는 추가 설정
-		// cache 사용여부 설정
+		// ---- 여기서부터는 추가설정
+		// cachePrepStmts : cache 사용여부 설정
 		hikariConfig.addDataSourceProperty("dataSource.cachePrepStmts", "true");
-		
-		// preStmtsCacheSize : mysql 드라이버가 한 연결당 cache size : 250 ~ 500 사이 권장
+		// prepStmtsCacheSize : mysql 드라이버가 한 연결당 cache size : 250~500사이 권장
 		hikariConfig.addDataSourceProperty("dataSource.prepStmtsCacheSize", "250");
-		
-		//connection 당 캐싱할 preparedStatement의 개수 지정 옵션 : default 256
-		hikariConfig.addDataSourceProperty("dataSource.prepStmtCacheSqlLimit", "true");
-		
-		//mysql 서버에서 최신 이슈가 있을 경우 지원을 받을것인지 설정
+		// connection 당 캐싱할 preparedStatement의 개수 지정 옵션 : default 256
+		hikariConfig.addDataSourceProperty("dataSource.prepStmtsCacheSqlLimit", "true");
+		// mysql 서버에서 최신 이슈가 있을 경우 지원을 받을 것인지 설정
 		hikariConfig.addDataSourceProperty("dataSource.useServerPrepStmts", "true");
 		
-		HikariDataSource hikariDataSource = new HikariDataSource(hikariConfig);
+		HikariDataSource hikariDataSource = 
+				new HikariDataSource(hikariConfig);
+		
 		return hikariDataSource;
+		
 	}
-		@Bean
-		public SqlSessionFactory sqlSessionFactory() throws Exception {
-			SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
-			sqlSessionFactoryBean.setDataSource(dataSource());
-			sqlSessionFactoryBean.setMapperLocations(
-					applicationContext.getResources("classpath:mappers/**/*.xml"));
-			
-			//mybatisConfig.xml => 추가옵션 설정
-			sqlSessionFactoryBean.setConfigLocation(applicationContext.getResource("classpath:mybatisConfig.xml"));
-			return sqlSessionFactoryBean.getObject();
-			
-		}
+	
+	@Bean
+	public SqlSessionFactory sqlSessionFactory() throws Exception {
+		SqlSessionFactoryBean sqlSessionFactoryBean = 
+				new SqlSessionFactoryBean();
+		sqlSessionFactoryBean.setDataSource(dataSource());
+		sqlSessionFactoryBean.setMapperLocations(
+				applicationContext.getResources("classpath:mappers/**/*.xml"));
 		
-		@Bean
-		public DataSourceTransactionManager transDataSourceTransactionManager() {
-			return new DataSourceTransactionManager(dataSource());
-		}
+		// mybatisConfig.xml => 추가옵션 설정
+		sqlSessionFactoryBean.setConfigLocation(
+				applicationContext.getResource("classpath:mybatisConfig.xml"));
 		
+		return sqlSessionFactoryBean.getObject();
+	}
+	
+	@Bean
+	public DataSourceTransactionManager transactionManager() {
+		return new DataSourceTransactionManager(dataSource());
+	}
+	
+	
 
 }

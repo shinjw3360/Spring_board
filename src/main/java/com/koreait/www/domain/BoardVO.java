@@ -11,8 +11,8 @@ import lombok.ToString;
 @ToString
 @Setter
 @Getter
-
 public class BoardVO {
+	
 	private long bno;
 	private String title;
 	private String writer;

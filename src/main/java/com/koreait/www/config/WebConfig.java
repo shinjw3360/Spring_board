@@ -30,7 +30,7 @@ public class WebConfig extends AbstractAnnotationConfigDispatcherServletInitiali
 	@Override
 	protected Filter[] getServletFilters() {
 		// filter encoding 추가
-		CharacterEncodingFilter encoding =
+		CharacterEncodingFilter encoding = 
 				new CharacterEncodingFilter();
 		// 들어오는 객체 인코딩설정
 		encoding.setEncoding("UTF-8");
