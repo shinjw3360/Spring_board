@@ -21,7 +21,13 @@ public interface BoardDAO {
 
 	int getTotalCount(PagingVO pgvo);
 
-	
+	// param 2개이상 mapper가 인지하게 할 때 @Param
 	int readCountUp(@Param("bno") long bno, @Param("i") int i);
+
+	int cmtQtyUpdate(@Param("bno") long bno, @Param("i") int i);
+
+	long getBno();
+
+	int fileQtyUpdate(@Param("bno") long bno, @Param("size") int size);
 
 }
